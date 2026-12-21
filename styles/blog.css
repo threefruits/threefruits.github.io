@@ -1,0 +1,183 @@
+/* Keep the site's wide navigation scrollable without widening the article. */
+body.post-page {
+  min-width: 0;
+}
+
+@media (max-width: 1199px) {
+  .post-page > header {
+    overflow-x: auto;
+  }
+
+  .post-page > header > div {
+    min-width: 1200px;
+  }
+}
+
+.post-content {
+  --heading: #000;
+  --text: #000;
+  --link: #000;
+  --link-hover: #000;
+  --accent: #000;
+  --line: #ddd;
+  --gutter: 32px;
+  min-height: 100vh;
+  padding: 0 var(--gutter) 72px;
+  background: #fff;
+  color: var(--text);
+  font: 17px/1.7 "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+
+.post-content::before {
+  content: none;
+}
+
+.post-content > * {
+  max-width: 890px;
+  margin-inline: auto;
+}
+
+.post-content ::selection {
+  background: #000;
+  color: #fff;
+}
+
+.post-content a {
+  text-underline-offset: 3px;
+}
+
+.post-content a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.post-content a:hover,
+.blog-post-body a,
+.post-content footer a {
+  text-decoration: underline 1px;
+}
+
+.post-content :is(p, li) {
+  font: inherit;
+}
+
+.blog-heading {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-block: 56px;
+  text-align: center;
+  line-height: 1.75;
+  text-wrap: balance;
+}
+
+.blog-heading .eyebrow {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.blog-post :is(h1, h2, h3) {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.blog-post h1 {
+  margin-bottom: 14px;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -.65px;
+}
+
+.blog-post h2 {
+  margin: 40px 0 18px;
+  font-size: 27px;
+  line-height: 1.25;
+  letter-spacing: -.6px;
+}
+
+.blog-post h3 {
+  margin: 34px 0 12px;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -.25px;
+}
+
+.blog-heading .authors {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.blog-post img {
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%);
+}
+
+.blog-post :is(strong, b) {
+  font-weight: 600;
+}
+
+.blog-post-body :is(p, ul, ol) {
+  margin-bottom: 20px;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.blog-post-body :is(ul, ol) {
+  list-style: revert;
+  padding-left: 20px;
+}
+
+.blog-post-body :not(pre) > code {
+  hyphens: none;
+  padding: .08em .3em;
+  border-radius: 3px;
+  background: #eee;
+  font: .84em "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.blog-post-body figure {
+  margin-block: 22px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.blog-post-body figcaption {
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: #f7f7f7;
+  font-size: 13px;
+  line-height: 1.58;
+}
+
+.post-content footer {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .post-content {
+    --gutter: 20px;
+  }
+
+  .blog-heading {
+    padding-block: 34px 36px;
+  }
+}
+
+@media (max-width: 680px) {
+  .blog-post-body :is(p, ul, ol) {
+    text-align: left;
+    hyphens: manual;
+  }
+}
